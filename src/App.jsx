@@ -1,12 +1,80 @@
-import { PERRSONAL_DATA } from './data/personalData';
+import { useEffect, useState } from "react";
+import { PERSONAL_DATA } from "./data/personalData";
+import { WORKSPACE_FILES } from "./data/workspaceFiles";
+import TitleBar from "./components/ide/TitleBar";
+import FileExplorer from "./components/ide/fileExplorer";
+import TabBar from "./components/ide/TabBar";
+import StatusBar from "./components/ide/StatusBar";
 
 export default function App() {
+  const [activeFileId, setActiveFileId] = useState("about");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return saved ? saved === "dark" : true;
+  });
+  const [isAiOpen, setIsAiOpen] = useState(false);
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDark]);
+
+  const activeFile = WORKSPACE_FILES.find((f) => f.id === activeFileId);
+
   return (
-    <div className="flex min-h-screen items-center justify-center p-6">
-      <div className="rounded-xl border border-zinc-200 bg-white px-5 py-4 font-mono text-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <span className="text-emerald-500">●</span> Loaded data for {PORTFOLIO_DATA.profile.name} ({PORTFOLIO_DATA.projects.length} projects)
+    <div className="flex min-h-screen flex-col bg-zinc-200/70 p-0 sm:p-4 dark:bg-[#08080A]">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col overflow-hidden border border-zinc-200 bg-white shadow-sm sm:rounded-2xl dark:border-zinc-800 dark:bg-[#0D0D0F]">
+        <TitleBar
+          handle={PERSONAL_DATA.profile.handle}
+          isSidebarOpen={isSidebarOpen}
+          onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          isAiOpen={isAiOpen}
+          onToggleAi={() => setIsAiOpen((prev) => !prev)}
+          onRunPreview={() => setIsPreviewMode((prev) => !prev)}
+        />
+
+        <div className="flex flex-1 overflow-hidden">
+          <FileExplorer
+            isOpen={isSidebarOpen}
+            activeFileId={activeFileId}
+            onSelectFile={setActiveFileId}
+          />
+
+          <div className="flex flex-1 flex-col overflow-hidden">
+            <TabBar activeFileId={activeFileId} onSelectFile={setActiveFileId} />
+
+            <main className="flex-1 overflow-y-auto p-6">
+              <div className="rounded-xl border border-dashed border-zinc-300 p-6 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  Active Buffer: {activeFile?.filename}
+                </p>
+                <p className="mt-2">
+                  {isPreviewMode
+                    ? "▶ Preview trigger active (Live Website View coming in Commit 8)"
+                    : "Editor view ready — we will build the content views in Commits 4–6."}
+                </p>
+                {isAiOpen && (
+                  <p className="mt-2 text-emerald-500">
+                    ● Floating AI Assistant toggled ON
+                  </p>
+                )}
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <StatusBar activeFile={activeFile} isDark={isDark} />
       </div>
     </div>
   );
 }
-
