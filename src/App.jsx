@@ -7,6 +7,7 @@ import TabBar from "./components/ide/TabBar";
 import StatusBar from "./components/ide/StatusBar";
 import AboutView from "./components/views/AboutView";
 import StackView from "./components/views/StackView";
+import ProjectsView from "./components/views/ProjectsView";
 
 export default function App() {
   const [activeFileId, setActiveFileId] = useState("about");
@@ -35,6 +36,8 @@ export default function App() {
     switch (activeFileId) {
       case "about":
         return <AboutView onNavigateFile={setActiveFileId} />;
+      case "projects":
+        return <ProjectsView />;
       case "stack":
         return <StackView />;
       default:
@@ -44,12 +47,12 @@ export default function App() {
               {activeFile?.filename}
             </p>
             <p className="mt-2">
-              Coming next in Commits 5 &amp; 6.
+              Coming soon: This file is currently under construction. Please check back later for updates!
             </p>
           </div>
         );
     }
-  };
+};
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-200/70 p-0 sm:p-4 dark:bg-[#08080A]">

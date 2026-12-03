@@ -1,7 +1,7 @@
 export const PERSONAL_DATA = {
   profile: {
     name: "Shawn Vincent Bolusan",
-    handle: "shawn.dev",
+    handle: "</Shouuuuu>",
     avatar: "public/formal.jfif",
     role: "3rd-Year BSIT Student & Aspiring Full-Stack Developer",
     location: "Cabanatuan City, Philippines",
@@ -54,7 +54,7 @@ export const PERSONAL_DATA = {
       tagline: "Vehicle maintenance tracker with local storage and service reminders.",
       description:
         "A dark-themed hybrid mobile application built for riders to log oil changes, parts replacements, and mileage intervals with automated maintenance notifications.",
-      problem: "Riders often forget routine PMS intervals and lose track of past part replacements.",
+      problem: "Relying on paper shop receipts or memory to track motorcycle maintenance makes it hard to know when parts were last replaced or how much upkeep actually costs over time.",
       architecture: [
         "Offline-first persistence using structured LocalStorage schemas",
         "Component-driven UI with custom status indicators for overdue parts",
@@ -86,7 +86,13 @@ export const PERSONAL_DATA = {
       credentialUrl: "#"
     },
     {
-      title: "Networking & Cybersecurity Fundamentals",
+      title: "Introduction to Modern AI",
+      issuer: "Cisco Networking Academy",
+      date: "2026",
+      credentialUrl: "#"
+    },
+    {
+     title: "AI fundamentals: Foundation for Understanding AI & Prompt Engineering",
       issuer: "Cisco Networking Academy",
       date: "2026",
       credentialUrl: "#"
