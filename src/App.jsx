@@ -5,6 +5,8 @@ import TitleBar from "./components/ide/TitleBar";
 import FileExplorer from "./components/ide/fileExplorer";
 import TabBar from "./components/ide/TabBar";
 import StatusBar from "./components/ide/StatusBar";
+import AboutView from "./components/views/AboutView";
+import StackView from "./components/views/StackView";
 
 export default function App() {
   const [activeFileId, setActiveFileId] = useState("about");
@@ -28,6 +30,26 @@ export default function App() {
   }, [isDark]);
 
   const activeFile = WORKSPACE_FILES.find((f) => f.id === activeFileId);
+
+  const renderActiveEditorView = () => {
+    switch (activeFileId) {
+      case "about":
+        return <AboutView onNavigateFile={setActiveFileId} />;
+      case "stack":
+        return <StackView />;
+      default:
+        return (
+          <div className="mx-auto max-w-3xl rounded-xl border border-dashed border-zinc-300 p-6 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+            <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+              {activeFile?.filename}
+            </p>
+            <p className="mt-2">
+              Coming next in Commits 5 &amp; 6.
+            </p>
+          </div>
+        );
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-200/70 p-0 sm:p-4 dark:bg-[#08080A]">
@@ -53,22 +75,8 @@ export default function App() {
           <div className="flex flex-1 flex-col overflow-hidden">
             <TabBar activeFileId={activeFileId} onSelectFile={setActiveFileId} />
 
-            <main className="flex-1 overflow-y-auto p-6">
-              <div className="rounded-xl border border-dashed border-zinc-300 p-6 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                <p className="font-semibold text-zinc-800 dark:text-zinc-200">
-                  Active Buffer: {activeFile?.filename}
-                </p>
-                <p className="mt-2">
-                  {isPreviewMode
-                    ? "▶ Preview trigger active (Live Website View coming in Commit 8)"
-                    : "Editor view ready — we will build the content views in Commits 4–6."}
-                </p>
-                {isAiOpen && (
-                  <p className="mt-2 text-emerald-500">
-                    ● Floating AI Assistant toggled ON
-                  </p>
-                )}
-              </div>
+            <main className="flex-1 overflow-y-auto p-6 sm:p-8">
+              {renderActiveEditorView()}
             </main>
           </div>
         </div>

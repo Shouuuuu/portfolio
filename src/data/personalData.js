@@ -2,14 +2,15 @@ export const PERSONAL_DATA = {
   profile: {
     name: "Shawn Vincent Bolusan",
     handle: "shawn.dev",
+    avatar: "public/formal.jfif",
     role: "3rd-Year BSIT Student & Aspiring Full-Stack Developer",
     location: "Cabanatuan City, Philippines",
     timezone: "UTC+8",
     status: "Open for Internships",
-    headline: "Building clean, practical web and mobile applications that solve everyday problems.",
+    headline: "Turning everyday local problems into clean, reliable software.",
     bio: [
       "I’m a 3rd-year Bachelor of Science in Information Technology student at Nueva Ecija University of Science and Technology (NEUST), specializing in Web Development.",
-      "I enjoy breaking down complex problems into clean, maintainable user interfaces and reliable backend systems."
+      "Most of what I know comes from building projects on my own, breaking things, fixing them, and trying to write cleaner code each time."
     ],
     socials: {
       github: "https://github.com/Shouuuuu",
