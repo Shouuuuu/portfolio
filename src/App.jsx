@@ -8,6 +8,7 @@ import StatusBar from "./components/ide/StatusBar";
 import AboutView from "./components/views/AboutView";
 import StackView from "./components/views/StackView";
 import ProjectsView from "./components/views/ProjectsView";
+import EducationView from "./components/views/EducationView";
 
 export default function App() {
   const [activeFileId, setActiveFileId] = useState("about");
@@ -40,6 +41,8 @@ export default function App() {
         return <ProjectsView />;
       case "stack":
         return <StackView />;
+      case "education":
+        return <EducationView />;
       default:
         return (
           <div className="mx-auto max-w-3xl rounded-xl border border-dashed border-zinc-300 p-6 font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">

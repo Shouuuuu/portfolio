@@ -66,16 +66,32 @@ export const PERSONAL_DATA = {
     }
   ],
 
-  education: [
+education: [
     {
-      period: "2024 — Present (3rd Year)",
-      degree: "Bachelor of Science in Information Technology (BSIT)",
-      institution: "Nueva Ecija University of Science and Technology (NEUST)",
-      specialization: "Web Development",
-      highlights: [
-        "Relevant Coursework: Advanced Database Systems, Integrative Programming, Mobile Application Development, Information Assurance & Security, Linear Programming."
-      ]
-    }
+      level: "College",
+      school: "Nueva Ecija University of Science and Technology (NEUST)",
+      program: "Bachelor of Science in Information Technology — Web Development Specialization",
+      period: "2024 – Present",
+      status: "3rd Year Student",
+    },
+    {
+      level: "Senior High School",
+      school: "Marciano Del Rosario Memorial National High School",
+      program: "Science, Technology, Engineering, and Mathematics (STEM) Strand",
+      period: "Graduated 2024",
+    },
+    {
+      level: "Junior High School",
+      school: "Marciano Del Rosario Memorial National High School",
+      program: "Science, Technology, and Engineering (STE) Program",
+      period: "Graduated 2022",
+    },
+    {
+      level: "Elementary",
+      school: "Ibabao Bana Elementary School",
+      program: "Primary Education",
+      period: "Graduated 2016",
+    },
   ],
 
   certifications: [
