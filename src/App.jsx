@@ -9,6 +9,7 @@ import AboutView from "./components/views/AboutView";
 import StackView from "./components/views/StackView";
 import ProjectsView from "./components/views/ProjectsView";
 import EducationView from "./components/views/EducationView";
+import LivePreview from "./components/preview/LivePreview";
 
 export default function App() {
   const [activeFileId, setActiveFileId] = useState("about");
@@ -20,6 +21,7 @@ export default function App() {
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
 
+
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
@@ -30,6 +32,18 @@ export default function App() {
       localStorage.setItem("theme", "light");
     }
   }, [isDark]);
+
+  if (isPreviewMode) {
+    return (
+      <LivePreview
+        onExitPreview={() => setIsPreviewMode(false)}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+        isAiOpen={isAiOpen}
+        onToggleAi={() => setIsAiOpen((prev) => !prev)}
+      />
+    );
+  }
 
   const activeFile = WORKSPACE_FILES.find((f) => f.id === activeFileId);
 
