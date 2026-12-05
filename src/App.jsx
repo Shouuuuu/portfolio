@@ -10,6 +10,7 @@ import StackView from "./components/views/StackView";
 import ProjectsView from "./components/views/ProjectsView";
 import EducationView from "./components/views/EducationView";
 import LivePreview from "./components/preview/LivePreview";
+import AiDrawer from "./components/ai/AiDrawer";
 
 export default function App() {
   const [activeFileId, setActiveFileId] = useState("about");
@@ -35,13 +36,16 @@ export default function App() {
 
   if (isPreviewMode) {
     return (
-      <LivePreview
-        onExitPreview={() => setIsPreviewMode(false)}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        isAiOpen={isAiOpen}
-        onToggleAi={() => setIsAiOpen((prev) => !prev)}
-      />
+      <>
+        <LivePreview
+          onExitPreview={() => setIsPreviewMode(false)}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          isAiOpen={isAiOpen}
+          onToggleAi={() => setIsAiOpen((prev) => !prev)}
+        />
+        <AiDrawer isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
+      </>
     );
   }
 
@@ -103,6 +107,8 @@ export default function App() {
 
         <StatusBar activeFile={activeFile} isDark={isDark} />
       </div>
+
+      <AiDrawer isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
     </div>
   );
 }
